@@ -38,10 +38,10 @@ __pycache__/
 /migrations/__pycache__/
 
 # Static files
-app/static/aud/
-app/static/avatar/
-app/static/img/
-app/static/js/
-app/static/vid/
+app/static/aud/*
+app/static/avatar/*
+app/static/img/*
+app/static/js/*
+app/static/vid/*
 
 config.py
