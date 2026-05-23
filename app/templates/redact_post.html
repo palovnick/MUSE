@@ -1,0 +1,191 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+{% block title %}Редактирование поста{% endblock %}
+
+{% block content %}
+<div class="page-wrapper" style="
+    display:flex;
+    justify-content:center;
+    padding-top:160px;
+    padding-bottom:120px;
+">
+
+<form method="POST" enctype="multipart/form-data"
+      style="
+      width:100%;
+      max-width:560px;
+      background:linear-gradient(180deg, rgba(20,20,24,0.95), rgba(10,10,12,0.98));
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:56px 48px;
+      box-shadow:0 40px 120px rgba(0,0,0,0.6);
+      ">
+
+    {{ form.hidden_tag() }}
+
+    <!-- TITLE -->
+    <h1 style="
+        text-align:center;
+        margin-bottom:48px;
+        font-size:15px;
+        letter-spacing:5px;
+        font-weight:800;
+        color:var(--accent-pastel);
+    ">
+        // РЕДАКТИРОВАНИЕ ПОСТА //
+    </h1>
+
+    <!-- ЗАГОЛОВОК -->
+    <div style="margin-bottom:32px;">
+        <div style="
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--text-dim);
+            margin-bottom:8px;
+        ">
+            ЗАГОЛОВОК
+        </div>
+        {{ form.title(
+            class="form-control",
+            style="padding:16px; font-size:15px;"
+        ) }}
+    </div>
+
+    <!-- ТЕКСТ -->
+    <div style="margin-bottom:42px;">
+        <div style="
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--text-dim);
+            margin-bottom:8px;
+        ">
+            ТЕКСТ ПОСТА
+        </div>
+        {{ form.text(
+            class="form-control",
+            style="padding:18px; font-size:15px; min-height:140px;"
+        ) }}
+    </div>
+
+    <!-- ТЕКУЩИЕ МЕДИА -->
+    {% if current_pics or current_vids or current_auds %}
+    <div style="margin-bottom:42px;">
+        <div style="
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--text-dim);
+            margin-bottom:16px;
+        ">
+            ТЕКУЩИЕ ФАЙЛЫ
+        </div>
+
+        {% if current_pics %}
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            {% for pic in current_pics %}
+            <img src="{{ url_for('static', filename='img/' ~ pic) }}"
+                 style="width:90px; height:90px; object-fit:cover; border-radius:12px; border:1px solid var(--border);">
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if current_vids %}
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            {% for vid in current_vids %}
+            <video controls style="width:140px; border-radius:12px; border:1px solid var(--border);">
+                <source src="{{ url_for('static', filename='vid/' ~ vid) }}">
+            </video>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if current_auds %}
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            {% for aud in current_auds %}
+            <audio controls style="width:100%;">
+                <source src="{{ url_for('static', filename='aud/' ~ aud) }}">
+            </audio>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ЗАГРУЗКА НОВЫХ ФАЙЛОВ -->
+    <div style="margin-bottom:42px; display:flex; flex-direction:column; gap:18px;">
+
+        <label style="
+            border:1px dashed var(--border);
+            border-radius:14px;
+            padding:16px;
+            text-align:center;
+            cursor:pointer;
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--accent-soft);
+        ">
+            📷 ДОБАВИТЬ КАРТИНКИ
+            {{ form.pic(
+                style="display:none;",
+                multiple=True,
+                accept="image/png, image/jpeg, image/webp"
+            ) }}
+        </label>
+
+        <label style="
+            border:1px dashed var(--border);
+            border-radius:14px;
+            padding:16px;
+            text-align:center;
+            cursor:pointer;
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--accent-soft);
+        ">
+            🎥 ДОБАВИТЬ ВИДЕО
+            {{ form.vid(
+                style="display:none;",
+                multiple=True,
+                accept="video/mp4, video/webm, video/ogg"
+            ) }}
+        </label>
+
+        <label style="
+            border:1px dashed var(--border);
+            border-radius:14px;
+            padding:16px;
+            text-align:center;
+            cursor:pointer;
+            font-size:11px;
+            letter-spacing:3px;
+            color:var(--accent-soft);
+        ">
+            🎧 ДОБАВИТЬ АУДИО
+            {{ form.aud(
+                style="display:none;",
+                multiple=True,
+                accept="audio/mpeg, audio/mp3, audio/wav, audio/ogg"
+            ) }}
+        </label>
+
+    </div>
+
+    <!-- КНОПКА -->
+    <div style="display:flex; justify-content:center;">
+        {{ form.submit(
+            style="
+            padding:14px 34px;
+            font-size:11px;
+            letter-spacing:3px;
+            font-weight:800;
+            border-radius:999px;
+            background:var(--accent-pastel);
+            color:#000;
+            border:none;
+            cursor:pointer;
+            "
+        ) }}
+    </div>
+
+</form>
+</div>
+{% endblock %}

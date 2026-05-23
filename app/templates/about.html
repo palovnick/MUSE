@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="about-container">
+
+        <!-- КНОПКА НАЗАД -->
+        <div style="margin-bottom: 20px;">
+            <button onclick="history.back()"
+                    style="
+                        background: rgba(255,255,255,0.06);
+                        border: 1px solid #3d3d5c;
+                        color: #cfcfff;
+                        padding: 8px 16px;
+                        border-radius: 999px;
+                        font-size: 11px;
+                        letter-spacing: 0.2em;
+                        text-transform: uppercase;
+                        cursor: pointer;
+                    ">
+                ← Назад
+            </button>
+        </div>
+
+        <header class="about-header">
+            <h1 class="gradient-text">{{ data.project_name }}</h1>
+        </header>
+
+        <div class="about-section">
+            <h3>Цель проекта</h3>
+            <ul class="goal-list">
+                {% for goal in data.goal %}
+                <li>{{ goal }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="about-section">
+            <h3>Стек технологий</h3>
+            <div class="tech-stack">
+                <div class="tech-category">
+                    <span class="category-label">Web:</span>
+                    <div class="tags">
+                        {% for tech in data.methods.web %}
+                        <span class="tag purple-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <span class="category-label">Security & DB:</span>
+                    <div class="tags">
+                        <span class="tag pink-tag">{{ data.methods.database[0] }}</span>
+                        {% for sec in data.methods.security %}
+                        <span class="tag dark-tag">{{ sec }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h3>Команда</h3>
+            <div class="authors-grid">
+                {% for author in data.authors %}
+                <div class="author-card">
+                    <div class="author-icon"></div>
+                    <span class="author-name">{{ author }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="about-footer">
+            <p class="value-text">
+                <span class="label">Ценность:</span>
+                {{ data.value | join(" • ") }}
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.about-container {
+    background-color: #252538;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    max-width: 800px;
+    color: white;
+}
+
+.about-header {
+    text-align: left;
+    border-bottom: 1px solid #3d3d5c;
+    margin-bottom: 30px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #d889cc, #a389d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 42px;
+    margin: 0;
+}
+
+.about-section {
+    margin-bottom: 30px;
+}
+
+.about-section h3 {
+    color: #fff;
+    font-size: 22px;
+    margin-bottom: 15px;
+    border-left: 4px solid #a389d8;
+    padding-left: 15px;
+}
+
+.goal-list {
+    list-style: none;
+    padding: 0;
+}
+
+.goal-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.goal-list li::before {
+    content: "•";
+    color: #d889cc;
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+}
+
+.tech-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tech-category {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.category-label {
+    min-width: 120px;
+    color: #888;
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.purple-tag { background: #3d3d5c; color: #a389d8; border-color: #5d5d8c; }
+.pink-tag   { background: #4a2b3d; color: #d889cc; border-color: #7a4b63; }
+.dark-tag   { background: #1a1a2e; color: #888; border-color: #333; }
+
+.authors-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+</style>
+{% endblock %}

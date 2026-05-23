@@ -1,0 +1,138 @@
+/* Темная тема (по умолчанию) */
+body {
+    font-family: 'Roboto Condensed', sans-serif; /* Острый шрифт */
+    font-weight: bold;
+    background-color: #000; /* Чёрный фон */
+    color: #fffb00; /* Ярко-жёлтый цвет текста */
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Светлая тема */
+body.light-theme {
+    background-color: #fff; /* Белый фон */
+    color: #000; /* Чёрный цвет текста */
+}
+
+/* Логотип в верхнем левом углу */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Выравниваем элементы по верхнему краю */
+    padding: 20px;
+    width: 100%;
+}
+
+header .logo {
+    color: #fffb00; /* Ярко-жёлтый цвет текста */
+    font-size: 24px;
+    margin-left: 20px;
+}
+
+/* Кнопки SignIn и SignUp под логотипом */
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column; /* Размещаем кнопки вертикально */
+    gap: 10px; /* Оставляем небольшой отступ между кнопками */
+    padding: 20px;
+    margin-left: 20px;
+}
+
+header nav ul li a {
+    color: #fffb00; /* Ярко-жёлтый цвет ссылок */
+    text-decoration: none;
+    padding: 10px 20px;
+    border: none; /* Без контуров */
+    border-radius: 5px;
+    background-color: rgba(60, 72, 75, 0.226); /* Прозрачный фон с белым оттенком */
+    transition: background-color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    background-color: rgba(88, 88, 88, 0.74); /* Меняется прозрачность при наведении */
+}
+
+/* Кнопки NewPost и Posts в верхнем правом углу */
+header .secondary-nav {
+    display: flex;
+    flex-direction: column; /* Размещаем кнопки вертикально */
+    gap: 10px; /* Оставляем небольшой отступ между кнопками */
+    padding: 20px;
+    margin-right: 20px;
+}
+
+header .secondary-nav a {
+    color: #fffb00; /* Ярко-жёлтый цвет ссылок */
+    text-decoration: none;
+    padding: 10px 20px;
+    border: none; /* Без контуров */
+    border-radius: 5px;
+    background-color: rgba(60, 72, 75, 0.226); /* Прозрачный фон с белым оттенком */
+    transition: background-color 0.3s ease;
+}
+
+header .secondary-nav a:hover {
+    background-color: rgba(88, 88, 88, 0.74); /* Меняется прозрачность при наведении */
+}
+
+/* Прозрачная подложка для формы */
+.login-form {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: rgba(60, 72, 75, 0.226); /* Прозрачный чёрный фон */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(93, 214, 204, 0.089);
+    text-align: center; /* Централизация содержимого формы */
+}
+
+form input,
+form button {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: none; /* Без контуров */
+    border-radius: 4px;
+    background-color: #d5fcf72c; /* Прозрачные поля */
+    color: #fffb00; /* Ярко-жёлтый цвет символов */
+}
+
+form button {
+    background-color: #ea00ff; /* Фиолетовый цвет кнопки */
+    color: #000; /* Чёрный цвет текста */
+    border: none; /* Нет контура */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #dd00ff; /* Менее насыщенный фиолетовый при наведении */
+}
+
+/* Вспомогательные классы */
+.remember-me-wrapper {
+    display: flex; /* Используем flexbox для точного размещения */
+    align-items: center; /* Выравниваем по вертикали */
+    padding: 10px 20px;
+    border: none; /* Никаких контуров */
+    background-color: transparent; /* Прозрачный фон */
+    color: #fffb00; /* Ярко-жёлтый цвет текста */
+    font-size: 16px;
+    font-weight: bold;
+    vertical-align: text-top;
+}
+
+.remember-me-wrapper label {
+    margin-right: 10px; /* Оставляем небольшой отступ справа от текста */
+}
+
+.remember-me-wrapper input[type="checkbox"] {
+    transform: scale(1.2); /* Немного увеличиваем чекбокс */
+    margin-left: 5px; /* Маленькое пространство слева от чекбокса */
+}

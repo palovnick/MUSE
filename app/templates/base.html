@@ -1,0 +1,145 @@
+<!--suppress HtmlUnknownTarget -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% if title %}
+        <title>{{ title }} - MUSE</title>
+    {% else %}
+        <title>MUSE // DIGITAL WAVE</title>
+    {% endif %}
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dark-theme">
+
+<!-- ===== HEADER ===== -->
+<header class="header--compact">
+    <div class="header-content">
+
+        <a href="{{ url_for('main.index') }}" class="logo">MUSE</a>
+
+        <nav>
+        <ul class="nav-list">
+
+            <li>
+                <a href="{{ url_for('main.index') }}"
+                   class="nav-link{% if request.endpoint == 'main.index' %} nav-link--active{% endif %}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('main.posts') }}"
+                   class="nav-link{% if request.endpoint == 'main.posts' %} nav-link--active{% endif %}">
+                    Posts
+                </a>
+            </li>
+
+            {% if current_user.is_authenticated %}
+
+                <li>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.public_username', username=current_user.username_db) }}"
+                       class="nav-link nav-link--profile{% if request.endpoint == 'main.public_username' and request.view_args.username == current_user.username_db %} nav-link--active{% endif %}">
+                        Profile
+                    </a>
+                    {% endif %}
+                </li>
+
+                <li>
+                    <a href="{{ url_for('main.new_post') }}"
+                       class="nav-link{% if request.endpoint == 'main.new_post' %} nav-link--active{% endif %}">
+                        New Post
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('main.logout') }}"
+                       class="nav-link nav-link--danger">
+                        Log out
+                    </a>
+                </li>
+
+            {% else %}
+
+                <!-- Ссылка на профиль убрана, т.к. username нет -->
+                <li>
+                    <a href="{{ url_for('main.signin') }}"
+                       class="nav-link{% if request.endpoint == 'main.signin' %} nav-link--active{% endif %}">
+                        Sign In
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('main.signup') }}"
+                       class="nav-link nav-signup{% if request.endpoint == 'main.signup' %} nav-link--active{% endif %}">
+                        Sign Up
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('main.about') }}"
+                       class="nav-link nav-about{% if request.endpoint == 'main.about' %} nav-link--active{% endif %}">
+                        About
+                    </a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+    </nav>
+    </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="page-wrapper">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <section class="flash-container">
+            {% for message in messages %}
+            <div class="flash-item">
+                <span class="post-status"></span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+    {% endwith %}
+
+    <div class="content-viewport">
+        {% block content %}{% endblock %}
+    </div>
+
+</main>
+
+<!-- ===== UI ===== -->
+<button id="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">🌙</span> Mode
+</button>
+
+<div style="position: fixed; bottom: 20px; left: 20px; font-size: 10px; opacity: 0.3; letter-spacing: 2px;">
+    MUSE_SYSTEM_v2.6 // STABLE
+</div>
+
+<script>
+function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('theme-icon');
+    body.classList.toggle('light-theme');
+    icon.innerText = body.classList.contains('light-theme') ? '☀️' : '🌙';
+}
+
+setTimeout(() => {
+    document.querySelectorAll('.flash-item')
+        .forEach(f => f.style.opacity = '0');
+}, 5000);
+</script>
+
+</body>
+</html>

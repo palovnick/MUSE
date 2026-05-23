@@ -1,0 +1,46 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 70vh;">
+    
+    <div class="login-container" style="max-width: 400px; text-align: center; border-color: #ff8a8a;">
+        <!-- Декоративный элемент: красная точка (сигнал отключения) -->
+        <div style="width: 8px; height: 8px; background: #ff8a8a; border-radius: 50%; margin: 0 auto 20px; box-shadow: 0 0 15px #ff8a8a;"></div>
+        
+        <h1 style="font-size: 12px; letter-spacing: 5px; color: #ff8a8a; margin-bottom: 20px;">
+            // TERMINATE_SESSION
+        </h1>
+        
+        <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 30px; line-height: 1.6;">
+            Вы собираетесь разорвать соединение с системой MUSE. <br>
+            <span style="font-size: 10px; opacity: 0.5;">Все несохраненные данные будут утеряны.</span>
+        </p>
+
+        <!-- Форма для безопасного выхода (рекомендуется метод POST) -->
+        <form action="{{ url_for('main.logout') }}" method="post" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" class="submit-btn" style="background: #ff8a8a; color: #000; border-color: #ff8a8a;">
+                Confirm Logout
+            </button>
+            
+            <a href="{{ url_for('main.profile') }}" 
+               style="padding: 16px; border: 1px solid var(--border); color: var(--text-main); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; text-decoration: none;">
+                Return to System
+            </a>
+        </form>
+    </div>
+
+</div>
+
+<style>
+    @keyframes glitch {
+        0% { filter: hue-rotate(0deg); }
+        50% { filter: hue-rotate(90deg) opacity(0.8); }
+        100% { filter: hue-rotate(0deg); }
+    }
+    .glitch-effect { animation: glitch 0.2s ease; }
+</style>
+<script>
+    document.body.classList.add('glitch-effect');
+</script>
+

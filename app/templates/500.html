@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="error-container">
+    <div class="error-code" style="color: #c0392b;">500</div>
+    <p class="error-message">Ой... Наш сервер немного приуныл. Мы уже работаем над тем, чтобы его развеселить.</p>
+    <p style="color: #7f8c8d;">Попробуйте обновить страницу через пару минут.</p>
+    <a href="{{ url_for('main.index') }}" class="error-btn">На главную</a>
+</div>
+{% endblock %}

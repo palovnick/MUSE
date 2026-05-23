@@ -1,0 +1,189 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout"
+     style="
+        display: flex;
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 120px 40px;
+     ">
+
+    <!-- ================= LEFT COLUMN ================= -->
+    <aside class="sidebar" style="width: 320px; flex-shrink: 0;">
+        <div class="sidebar-scroll">
+
+            <section class="profile-card">
+                <div class="profile-header">
+                    <span class="post-status"></span>
+                    <span class="profile-username">{{ user }}</span>
+                </div>
+
+                <div class="profile-main">
+                    <div class="avatar">
+                        {% if avatar and avatar.avatar_db %}
+                        <img src="{{ media('avatar', avatar.avatar_db) }}"
+                             style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
+                        {% else %}
+                        <div class="avatar-placeholder"></div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">{{ num_of_subs }}</span>
+                        <span class="stat-title">Subscribers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ num_of_subps }}</span>
+                        <span class="stat-title">Subscriptions</span>
+                    </div>
+                </div>
+
+                <div class="profile-bio"
+                     style="margin:15px 0;font-size:0.85rem;color:var(--text-muted);text-align:center;">
+                    {{ description if description else "Описания нет." }}
+                </div>
+
+                {% if editable %}
+                <div class="profile-actions" style="display:flex;flex-direction:column;gap:8px;">
+                    <a href="{{ url_for('main.edit_profile') }}">Edit profile</a>
+                    <a href="{{ url_for('main.new_post') }}">New Post +</a>
+                    <a href="{{ url_for('main.logout') }}">Log Out</a>
+                </div>
+                {% endif %}
+
+                <div class="library"
+                     style="margin-top:30px;border-top:1px solid var(--border);padding-top:20px;">
+                    <h3 style="font-size:10px;letter-spacing:2px;">User Library</h3>
+
+                    {% for section in my_library %}
+                        {% for key, items in section.items() %}
+                        <div>
+                            <strong>{{ key }}</strong>
+                            <span>{{ items|join(', ') }}</span>
+                        </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+
+            </section>
+
+        </div>
+    </aside>
+
+    <!-- ================= RIGHT COLUMN ================= -->
+    <main class="posts-layout" style="flex:1;">
+        <div class="posts-scroll">
+
+            <h1 style="font-size:11px;letter-spacing:4px;margin-bottom:40px;text-align:center;opacity:.5;">
+                ARCHIVE_ENTRIES
+            </h1>
+
+            {% if posts %}
+                {% for post in posts %}
+                <article class="post"
+                         style="margin-bottom:30px;padding:25px;
+                                background:var(--bg-panel);
+                                border:1px solid var(--border);">
+
+                    <div class="post-header" style="display:flex;gap:12px;align-items:center;">
+                        <div class="post-status"></div>
+                        <span>{{ post.author }}</span>
+
+                        {% if current_user.is_authenticated and current_user.username_db == post.author %}
+                        <a href="{{ url_for('main.redact_post', post_id=post.id) }}"
+                           style="
+                               margin-left:auto;
+                               font-size:10px;
+                               letter-spacing:2px;
+                               text-transform:uppercase;
+                               color:var(--accent-pastel);
+                               text-decoration:none;
+                               border:1px solid var(--border);
+                               padding:6px 12px;
+                               border-radius:999px;
+                           ">
+                            Редактировать
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <h2>{{ post.title_db }}</h2>
+
+                    {% if post.pic_db %}
+                    <img src="{{ media('img', post.pic_db) }}"
+                         style="width:100%;max-width:400px;">
+                    {% endif %}
+
+                    {% if post.vid_db %}
+                    <video controls style="width:100%;max-width:400px;">
+                        <source src="{{ media('vid', post.vid_db) }}">
+                    </video>
+                    {% endif %}
+
+                    {% if post.aud_db %}
+                    <audio controls style="width:100%;max-width:400px;">
+                        <source src="{{ media('aud', post.aud_db) }}">
+                    </audio>
+                    {% endif %}
+
+                    <p>{{ post.text_db }}</p>
+                    <p>{{ post.date.strftime('%H:%M %d/%m/%y') }}</p>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div style="padding:40px;text-align:center;">
+                    В архиве пока нет записей.
+                </div>
+            {% endif %}
+
+        </div>
+    </main>
+
+
+</div>
+<style>
+/* ===== PROFILE BUTTON BACKPLATES ===== */
+
+.profile-actions a {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-actions a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 15px rgba(180, 198, 255, 0.12);
+}
+
+/* акцентная кнопка New Post */
+.profile-actions a:nth-child(2) {
+    background: var(--accent-pastel);
+    color: #000;
+    border: none;
+}
+
+.profile-actions a:nth-child(2):hover {
+    box-shadow: 0 0 25px rgba(197, 156, 255, 0.35);
+}
+
+/* logout — аккуратно */
+.profile-actions a:last-child {
+    background: rgba(255, 0, 0, 0.05);
+    border-color: rgba(255, 138, 138, 0.4);
+}
+</style>
+<style>
+/* УБРАТЬ СКРОЛЛ У ПРОФИЛЯ */
+.sidebar,
+.sidebar-scroll {
+    overflow: hidden !important;
+}
+</style>
+{% endblock %}

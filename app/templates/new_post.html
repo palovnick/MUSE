@@ -1,0 +1,189 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* ===== ОСНОВА ===== */
+.newpost-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+}
+
+.newpost-panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 44px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.newpost-title {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    font-weight: 700;
+    color: #cfd6ff;
+    margin-bottom: 38px;
+    text-transform: uppercase;
+}
+
+/* ===== ПОДПИСИ ===== */
+.field-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: rgba(220,225,255,0.85);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+/* ===== ИНПУТЫ ===== */
+.form-control {
+    width: 100%;
+    padding: 16px 18px;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    font-size: 13px;
+    color: #e9ecff;
+    margin-bottom: 28px;
+}
+
+textarea.form-control {
+    resize: none;
+}
+
+/* ===== FILE ===== */
+.file-input {
+    display: none;
+}
+
+.file-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.035);
+    border: 1px dashed rgba(200,200,255,0.35);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #cfd6ff;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.file-btn:hover {
+    background: rgba(200,200,255,0.08);
+    border-color: #cfd6ff;
+}
+
+.file-status {
+    margin-top: 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* ===== SUBMIT ===== */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 16px;
+    background: #bfcaff;
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.submit-btn:hover {
+    background: #d4dcff;
+}
+</style>
+
+<div class="newpost-wrapper">
+    <div class="newpost-panel">
+
+        <div class="newpost-title">// Создать новый пост //</div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+
+            <!-- ЗАГОЛОВОК -->
+            <div class="field-label">Заголовок</div>
+            {{ form.title(class="form-control", placeholder="Заголовок...") }}
+
+            <!-- КАРТИНКА -->
+            <div class="field-label">Картинка (обложка)</div>
+            <label class="file-btn">
+                🖼 ВЫБРАТЬ ФАЙЛ
+                {{ form.pic(
+                    class="file-input",
+                    accept="image/png, image/jpeg, image/webp",
+                    onchange="updateStatus(this, 'pic-status')"
+                ) }}
+            </label>
+            <div id="pic-status" class="file-status">Файл не выбран</div>
+
+            <!-- ВИДЕО -->
+            <div class="field-label">Видео</div>
+            <label class="file-btn">
+                🎬 ВЫБРАТЬ ФАЙЛ
+                {{ form.vid(
+                    class="file-input",
+                    accept="video/mp4, video/webm, video/ogg",
+                    onchange="updateStatus(this, 'vid-status')"
+                ) }}
+            </label>
+            <div id="vid-status" class="file-status">Файл не выбран</div>
+
+            <!-- АУДИО -->
+            <div class="field-label">Трек</div>
+            <label class="file-btn">
+                🎧 ВЫБРАТЬ ФАЙЛ
+                {{ form.aud(
+                    class="file-input",
+                    accept="audio/mpeg, audio/mp3, audio/wav, audio/ogg",
+                    onchange="updateStatus(this, 'aud-status')"
+                ) }}
+            </label>
+            <div id="aud-status" class="file-status">Файл не выбран</div>
+
+            <!-- ТЕКСТ -->
+            {{ form.text(class="form-control", rows=6, placeholder="Начните писать пост...") }}
+
+            <!-- SUBMIT -->
+            {{ form.submit(class="submit-btn", value="Создать пост") }}
+        </form>
+    </div>
+</div>
+
+<script>
+function updateStatus(input, id) {
+    const status = document.getElementById(id);
+    if (input.files.length > 0) {
+        status.textContent = input.files[0].name;
+        status.style.color = "#cfd6ff";
+    } else {
+        status.textContent = "Файл не выбран";
+        status.style.color = "rgba(255,255,255,0.6)";
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="error-container">
+    <div class="error-code" style="color: #9b59b6;">401</div>
+    <p class="error-message">Вы не представились! Чтобы увидеть содержимое, нужно войти в систему.</p>
+    <a href="{{ url_for('main.signin') }}" class="error-btn">Войти в аккаунт</a>
+</div>
+{% endblock %}

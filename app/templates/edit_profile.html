@@ -1,0 +1,116 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+<div class="page-wrapper" style="display:flex; justify-content:center; padding-top:160px; padding-bottom:120px;">
+
+<form method="POST" enctype="multipart/form-data"
+      style="
+      width:100%;
+      max-width:520px;
+      background:linear-gradient(180deg, rgba(20,20,24,0.9), rgba(10,10,12,0.95));
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:48px 44px;
+      box-shadow:0 40px 120px rgba(0,0,0,0.6);
+      ">
+
+    {{ form.hidden_tag() }}
+
+    <h1 style="
+        text-align:center;
+        margin-bottom:48px;
+        font-size:16px;
+        letter-spacing:5px;
+        font-weight:800;
+        color:var(--accent-pastel);
+    ">
+        // РЕДАКТИРОВАНИЕ ПРОФИЛЯ //
+    </h1>
+
+    <!-- АВАТАР -->
+    <div style="text-align:center; margin-bottom:42px;">
+        <div style="
+            width:140px;
+            height:140px;
+            margin:0 auto 18px;
+            border-radius:50%;
+            border:1px dashed var(--border);
+            overflow:hidden;
+            background:#000;
+        ">
+            {% if current_user.avatar %}
+                <img src="{{ url_for('static', filename=current_user.avatar) }}"
+                     style="width:100%; height:100%; object-fit:cover;">
+            {% else %}
+                <div style="height:100%; display:flex; align-items:center; justify-content:center; color:var(--text-dim); font-size:12px;">
+                    Нет изображения
+                </div>
+            {% endif %}
+        </div>
+
+        <label style="
+            display:block;
+            width:100%;
+            padding:14px;
+            border:1px dashed var(--border);
+            border-radius:14px;
+            cursor:pointer;
+            font-size:12px;
+            letter-spacing:3px;
+            font-weight:700;
+            color:var(--accent-soft);
+        ">
+            📁 ВЫБРАТЬ ФАЙЛ
+            {{ form.profile_picture(style="display:none;") }}
+        </label>
+    </div>
+
+    <!-- ИМЯ -->
+    <div style="margin-bottom:28px;">
+        <div style="font-size:11px; letter-spacing:3px; color:var(--text-dim); margin-bottom:8px;">
+            ИМЯ ПОЛЬЗОВАТЕЛЯ
+        </div>
+        {{ form.change_username(
+            value=current_user.username_db,
+            class="form-control",
+            style="padding:16px; font-size:15px;"
+        ) }}
+    </div>
+
+    <!-- EMAIL -->
+    <div style="margin-bottom:28px;">
+        <div style="font-size:11px; letter-spacing:3px; color:var(--text-dim); margin-bottom:8px;">
+            EMAIL / ЛОГИН
+        </div>
+        {{ form.change_login(
+            value=current_user.login_db,
+            class="form-control",
+            style="padding:16px; font-size:15px;"
+        ) }}
+    </div>
+
+    <!-- ОПИСАНИЕ -->
+    <div style="margin-bottom:42px;">
+        <div style="font-size:11px; letter-spacing:3px; color:var(--text-dim); margin-bottom:8px;">
+            ОПИСАНИЕ
+        </div>
+        {{ form.description(
+            value=current_user.description_db,
+            class="form-control",
+            style="padding:18px; font-size:15px; min-height:120px;"
+        ) }}
+    </div>
+
+    <!-- КНОПКИ -->
+    <div style="display:flex; justify-content:center; gap:16px;">
+        {{ form.submit_changes(style="padding:12px 22px; font-size:11px; min-width:180px;") }}
+        {{ form.delete_changes(style="padding:12px 22px; font-size:11px; min-width:180px;") }}
+    </div>
+
+</form>
+</div>
+{% endblock %}
+/* ===== EDIT PROFILE LAYOUT ===== */
+

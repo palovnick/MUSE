@@ -1,0 +1,145 @@
+<!--suppress HtmlUnknownTarget -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-wrapper">
+
+    <!-- Шапка страницы -->
+    <div class="feed-header"
+         style="width: 100%; display: flex; justify-content: center; margin-bottom: 3rem;">
+        <h1 class="main-title"
+            style="margin: 0; text-transform: uppercase; letter-spacing: 0.4em; color: var(--accent);
+                   font-size: 1.5rem; text-shadow: 0 0 15px rgba(197, 156, 255, 0.2); text-align: center;">
+            // Post //
+        </h1>
+    </div>
+    <!-- КНОПКА НАЗАД -->
+        <div style="margin-bottom: 20px;">
+            <button onclick="history.back()"
+                    style="
+                        background: rgba(255,255,255,0.06);
+                        border: 1px solid #3d3d5c;
+                        color: #cfcfff;
+                        padding: 8px 16px;
+                        border-radius: 999px;
+                        font-size: 11px;
+                        letter-spacing: 0.2em;
+                        text-transform: uppercase;
+                        cursor: pointer;
+                    ">
+                ← Назад
+            </button>
+        </div>
+    <div id="post-container" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+
+        {% if post %}
+        <article class="post-single" style="position: relative; margin-bottom: 3rem; max-width: 800px; width: 100%; padding: 2rem; border: 1px solid var(--border-strong); border-radius: 15px; background: var(--bg-panel);">
+
+            <!-- ID -->
+            <div style="position: absolute; top: 15px; right: 20px; font-family: 'Courier New', monospace; font-size: 0.7rem; color: var(--accent-mint); opacity: 0.4;">
+                MUSE_2026_{{ post.id }}
+            </div>
+
+            <!-- Автор и профиль -->
+            <div class="post-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+                <span class="post-author" style="color: var(--accent-soft); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">
+                    {{ post.author }}
+                </span>
+                <a href="{{ url_for('main.public_username', username=post.author) }}"
+                   style="margin-left: 10px; font-size: 0.75rem; color: var(--accent); text-decoration: underline;">
+                   Профиль
+                </a>
+            </div>
+
+            <!-- Заголовок -->
+            <h2 class="post-title" style="margin-bottom: 1.5rem; font-size: 1.6rem; text-align: left;">
+                {{ post.title_db }}
+            </h2>
+
+            <!-- МЕДИА -->
+            <div class="post-media-group" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+                {% if post.pic_db %}
+                <div class="post-image-container" style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong);">
+                    <img src="{{ url_for('static', filename='img/' ~ post.pic_db) }}" alt="Post Visual" style="width: 100%; height: auto; display: block; filter: brightness(0.9);">
+                </div>
+                {% endif %}
+
+                {% if post.vid_db %}
+                <div class="post-video-container" style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong); background: #000;">
+                    <video controls style="width: 100%; display: block;">
+                        <source src="{{ url_for('static', filename='vid/' ~ post.vid_db) }}" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+                {% endif %}
+
+                {% if post.aud_db %}
+                <div class="post-audio-container" style="padding: 10px; background: var(--bg-panel); border-radius: 50px; border: 1px solid var(--border-strong);">
+                    <audio controls style="width: 100%; filter: invert(90%) hue-rotate(180deg) brightness(1.5);">
+                        <source src="{{ url_for('static', filename='aud/' ~ post.aud_db) }}" type="audio/mpeg">
+                        Ваш браузер не поддерживает аудио.
+                    </audio>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Текст поста -->
+            <div class="post-content">
+                <p class="post-body" style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; text-align: left;">
+                    {{ post.text_db }}
+                </p>
+                <p class="post-body" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                        {{ post.date.strftime('%H:%M %d/%m/%y') }}
+                </p>
+            </div>
+
+            <!-- Редактирование (только автору) -->
+            {% if current_user.is_authenticated and current_user.username_db == post.author %}
+            <div class="edit-post-btn" style="margin-top: 1rem;">
+                <a href="{{ url_for('main.redact_post', post_id=post.id) }}" style="font-size: 0.85rem; color: var(--accent-pastel); text-decoration: underline;">
+                    Редактировать пост
+                </a>
+            </div>
+            {% endif %}
+
+            <!-- Футер -->
+            <div class="post-footer" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--accent); opacity: 0.7; letter-spacing: 1px;">
+                <span>MUSE RECORDINGS</span>
+                <span style="font-size: 0.6rem; color: var(--text-muted); opacity: 0.5; text-transform: uppercase;">System.Output.Archive</span>
+            </div>
+
+        </article>
+        {% else %}
+        <div class="post" style="border: 1px dashed var(--border-strong); background: transparent; text-align: center; padding: 4rem 2rem;">
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-style: italic;">
+                Пост не найден или у вас нет доступа.
+            </p>
+            <a href="{{ url_for('main.index') }}" class="btn-accent"
+               style="display: inline-block; padding: 12px 30px; border-radius: 50px; text-decoration: none; background: var(--accent-mint); color: var(--bg-main); font-weight: 700;">
+               Вернуться к фиду
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Плавная анимация появления -->
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.post-single').forEach(post => {
+        post.style.opacity = "0";
+        post.style.transform = "translateY(20px)";
+        post.style.transition = "all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+        observer.observe(post);
+    });
+</script>
+{% endblock %}
