@@ -43,5 +43,10 @@ app/static/avatar/*
 app/static/img/*
 app/static/js/*
 app/static/vid/*
+!app/static/aud/.gitkeep
+!app/static/avatar/.gitkeep
+!app/static/img/.gitkeep
+!app/static/js/.gitkeep
+!app/static/vid/.gitkeep
 
 config.py
